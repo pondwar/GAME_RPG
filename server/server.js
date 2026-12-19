@@ -17,6 +17,7 @@ import { pool } from './src/db.js';
 import * as world from './src/world_repo.js';
 import * as chars from './src/character_repo.js';
 import { climaReal } from './src/clima.js';
+import { iniciarTempoReal } from './src/tempo_real.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');   // pasta GAME_RPG
 const PORT = Number(process.env.PORT || 3000);
@@ -118,5 +119,7 @@ const server = http.createServer(async (req, res) => {
     if (!res.headersSent) send(res, 500, { error: e.message });
   }
 });
+
+iniciarTempoReal(server);             // WebSocket em /ws (tempo_real.js): posicao dos jogadores ao vivo
 
 server.listen(PORT, HOST, () => console.log(`[suritto] servidor em http://localhost:${PORT} (realm "${REALM}", jogo em ${ROOT})`));
