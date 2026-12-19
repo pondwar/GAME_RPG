@@ -21,7 +21,8 @@ export const FICHA_TESTE = {
 };
 
 // tipo: o tipo de criatura do alvo (para os bonus raciais de ataque). Boneco de treino = goblinoide (placeholder).
-export const TREINO_INICIAL = { x: 2.0, z: 0.0, ca: 12, pvMax: 30, tipo: 'goblinoide' };
+// Fica 2 m a leste da vila inicial de Ares (Elmford), onde o jogador nasce no Godot.
+export const TREINO_INICIAL = { x: 3979.0, z: -17.7, ca: 12, pvMax: 30, tipo: 'goblinoide' };
 
 export function dadoN(lados, rnd) {
   return 1 + Math.floor(rnd() * lados);

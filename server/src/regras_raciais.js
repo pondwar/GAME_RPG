@@ -190,7 +190,7 @@ export function rolarSopro({ nivel = 1, con = 10, atributo = con, alvoReflexos =
 // Menos dano que o sopro de dragao, mas alcance de 8 m e recarga mais curta (6 s): o tiferino e o conjurador a distancia.
 export const MAGIA_INFERNAL = {
   raca: 'tiferino',
-  nome: 'Repreensao infernal',
+  nome: 'Repreensão infernal',
   alcance: 8.0,          // metros
   largura: 0.8,          // meia largura do raio em metros
   recargaMs: 6000,

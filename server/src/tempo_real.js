@@ -28,7 +28,7 @@ const CAMINHO = '/ws';
 const MAX_CLIENTES = 50;
 const MAX_MENSAGEM = 4096;          // bytes; mensagem maior derruba a conexao
 const INTERVALO_ENVIO = 100;        // ms (10 vezes por segundo)
-const LIMITE_MUNDO = 1000;          // metros; fora disso a posicao e recusada
+const LIMITE_MUNDO = 200000;        // metros; o mundo de Ares tem ~100 km x 48 km, e a vila inicial fica em x ~ 3977 (fora disso a posicao e recusada)
 
 const clientes = new Map();         // id -> { socket, jogador, buf, fragmento }
 let proximoId = 1;

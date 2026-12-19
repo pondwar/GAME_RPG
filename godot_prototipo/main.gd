@@ -212,7 +212,7 @@ func _instanciar_boneco(com_espada: bool = true) -> Node3D:
 		ap.name = "AnimacaoMixamo"
 		b.add_child(ap)
 		ap.root_node = NodePath("../Armature")   # os clipes do Mixamo começam em "Skeleton3D"
-	var biblioteca: AnimationLibrary = ap.get_animation_library("")
+	var biblioteca: AnimationLibrary = ap.get_animation_library("") if ap.has_animation_library("") else null   # sem checar, o Godot imprime erro
 	if biblioteca == null:
 		biblioteca = AnimationLibrary.new()
 		ap.add_animation_library("", biblioteca)
@@ -982,6 +982,9 @@ func _ao_criar(n: String, r: String, extras: Dictionary) -> void:
 	_conectar_rede()
 
 func _aplicar_raca() -> void:
+	if _painel_sopro != null:
+		_painel_sopro.visible = RegrasRaciais.tem_sopro(raca)
+		_painel_magia.visible = RegrasRaciais.tem_magia(raca)
 	esc_raca = RegrasRaciais.escala_corpo(raca)
 	personagem.scale = Vector3.ONE * ESCALA * esc_raca
 	personagem.position.y = base_y * esc_raca
@@ -1113,18 +1116,19 @@ func _montar_interface() -> void:
 	_painel_salvamento.add_theme_color_override("font_outline_color", Color.BLACK)
 	_painel_salvamento.add_theme_constant_override("outline_size", 6)
 	caixa.add_child(_painel_salvamento)
-	if RegrasRaciais.tem_sopro(raca):
-		_painel_sopro = Label.new()
-		_painel_sopro.add_theme_font_size_override("font_size", 18)
-		_painel_sopro.add_theme_color_override("font_outline_color", Color.BLACK)
-		_painel_sopro.add_theme_constant_override("outline_size", 6)
-		caixa.add_child(_painel_sopro)
-	if RegrasRaciais.tem_magia(raca):
-		_painel_magia = Label.new()
-		_painel_magia.add_theme_font_size_override("font_size", 18)
-		_painel_magia.add_theme_color_override("font_outline_color", Color.BLACK)
-		_painel_magia.add_theme_constant_override("outline_size", 6)
-		caixa.add_child(_painel_magia)
+	# os dois contadores existem sempre; só aparece o da raça escolhida (a raça pode mudar depois da tela de criação)
+	_painel_sopro = Label.new()
+	_painel_sopro.add_theme_font_size_override("font_size", 18)
+	_painel_sopro.add_theme_color_override("font_outline_color", Color.BLACK)
+	_painel_sopro.add_theme_constant_override("outline_size", 6)
+	caixa.add_child(_painel_sopro)
+	_painel_magia = Label.new()
+	_painel_magia.add_theme_font_size_override("font_size", 18)
+	_painel_magia.add_theme_color_override("font_outline_color", Color.BLACK)
+	_painel_magia.add_theme_constant_override("outline_size", 6)
+	caixa.add_child(_painel_magia)
+	_painel_sopro.visible = RegrasRaciais.tem_sopro(raca)
+	_painel_magia.visible = RegrasRaciais.tem_magia(raca)
 	_painel_local = Label.new()
 	_painel_local.add_theme_font_size_override("font_size", 16)
 	_painel_local.add_theme_color_override("font_outline_color", Color.BLACK)
