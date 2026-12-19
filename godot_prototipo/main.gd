@@ -12,10 +12,10 @@ const ESCALA := 1.94
 const RegrasRaciais := preload("res://regras_raciais.gd")
 # presets de qualidade: modelo (triângulos) e textura de cada um
 const QUALIDADES := {
-	"baixo": {"modelo": "res://assets/mulher_leve_10k.fbx", "textura": "res://assets/mulher_tex_1024.png"},
-	"medio": {"modelo": "res://assets/mulher_leve.fbx", "textura": "res://assets/mulher_tex_2048.png"},
-	"alto": {"modelo": "res://assets/mulher_leve_100k.fbx", "textura": "res://assets/mulher_0.png"},
-	"ultra": {"modelo": "res://assets/mulher.fbx", "textura": "res://assets/mulher_0.png"},
+	"baixo": {"modelo": "res://assets/humano/humano_m_10k.fbx", "textura": "res://assets/humano/humano_tex_1024.png"},
+	"medio": {"modelo": "res://assets/humano/humano_m_40k.fbx", "textura": "res://assets/humano/humano_tex_2048.png"},
+	"alto": {"modelo": "res://assets/humano/humano_m_100k.fbx", "textura": "res://assets/humano/humano_m_0.png"},
+	"ultra": {"modelo": "res://assets/humano/humano_m_max.fbx", "textura": "res://assets/humano/humano_m_0.png"},
 }
 const PX_POR_M := 120.0 / 1.8
 const FATOR_VELOCIDADE := 1.4              # ajuste de teste: andar e correr ~40% mais rápidos que o JS
@@ -136,7 +136,7 @@ func _ready() -> void:
 	var args_menu := OS.get_cmdline_user_args()
 	pivo = Node3D.new()
 	add_child(pivo)
-	base_y = 0.47 * ESCALA      # origem no centro do modelo: sobe para os pés tocarem o chão
+	base_y = 0.0                # modelo do Mixamo: a origem já está nos pés
 	_carregar_clipes()
 	personagem = _instanciar_boneco()
 	pivo.add_child(personagem)
@@ -195,7 +195,7 @@ func _ready() -> void:
 func _carregar_clipes() -> void:
 	# carrega os clipes do Mixamo uma vez só; todos os bonecos (o seu e os outros) usam os mesmos
 	# um arquivo só com todas as animações (gerado por gerar_clipes.gd), sem cópias de textura
-	var biblioteca := load("res://assets/clipes.res") as AnimationLibrary
+	var biblioteca := load("res://assets/clipes_humano.res") as AnimationLibrary
 	for nome in biblioteca.get_animation_list():
 		_clipes[String(nome)] = biblioteca.get_animation(nome)
 

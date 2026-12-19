@@ -246,8 +246,8 @@ func _coluna_centro() -> Control:
 	luz.light_energy = 1.2
 	vp.add_child(luz)
 	var cam := Camera3D.new()
-	cam.position = Vector3(0, 1.1, 5.4)
-	cam.look_at_from_position(cam.position, Vector3(0, 1.0, 0))
+	cam.position = Vector3(0, 1.0, 3.9)
+	cam.look_at_from_position(cam.position, Vector3(0, 0.95, 0))
 	cam.fov = 32
 	vp.add_child(cam)
 	_preview_raiz = Node3D.new()
