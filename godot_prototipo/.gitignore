@@ -1,0 +1,8 @@
+# cache do Godot (recriado ao abrir o projeto)
+.godot/
+# exportação para navegador (gerada, 52 MB)
+web/
+# capturas de teste (geradas pelos modos "-- teste ...")
+/*.png
+/*.png.import
+capturas_qualidade/
