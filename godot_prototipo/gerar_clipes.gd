@@ -25,11 +25,12 @@ const FONTES := {
 	"correr_parar": H + "correr_parar.fbx",
 	"cair": H + "cair.fbx",
 	"aterrissar": H + "aterrissar.fbx",
+	"cansado": H + "cansado.fbx",              # Sad Walk: andar cansado, sem fôlego
 	# golpes: ainda são os da primeira rodada (mesmo esqueleto do Mixamo); trocar quando houver golpes novos
 	"golpe_h": "res://_fontes/golpe_h.fbx",
 	"golpe_b": "res://_fontes/golpe_b.fbx",
 }
-const EM_LACO := ["idle", "andar", "correr", "andar_lado_esq", "andar_lado_dir", "correr_lado_esq", "correr_lado_dir", "cair"]
+const EM_LACO := ["idle", "andar", "correr", "andar_lado_esq", "andar_lado_dir", "correr_lado_esq", "correr_lado_dir", "cair", "cansado"]
 
 func _init() -> void:
 	var biblioteca := AnimationLibrary.new()

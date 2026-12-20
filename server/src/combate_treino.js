@@ -8,7 +8,7 @@
 // Ficha de teste (ate existir login e banco): humano guerreiro, Forca 15 (+2), proficiente com espada longa (1d8).
 
 export const ESCALA_DANO = 2.5;
-export const ALCANCE_M = 1.8;          // distancia centro a centro para a espada alcancar o boneco (85 px ~ 1,3 m + raio do boneco)
+export const ALCANCE_M = 2.1;          // distancia centro a centro: ponta da espada no 3D chega a 1,8 m do corpo (medido nos golpes) + raio do boneco 0,3
 export const ATRASO_IMPACTO_MS = 250;  // o dano entra quando a lamina chega, nao no clique
 export const COOLDOWN_MS = 1000;       // espada: 1,1 s entre golpes (js/combate.js FICHA.sword), com folga de rede
 export const TEMPO_RESPAWN_MS = 5000;
